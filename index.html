@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Exemples - Parle avec Python</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{background:#f1f5f9;color:#111;margin:0;padding:12px;text-align:center}
+h1{color:#0369a1;font-size:22px}
+.box{background:white;border:2px solid #0ea5e9;border-radius:20px;max-width:430px;margin:10px auto;padding:12px}
+input,select{width:100%;padding:12px;border-radius:12px;border:2px solid #0ea5e9;background:#f8fafc;font-size:15px;text-align:center;margin-top:8px}
+button{width:100%;margin-top:8px;padding:12px;border:none;border-radius:12px;background:#0ea5e9;color:white;font-size:16px;font-weight:900;cursor:pointer}
+.chip{display:inline-block;background:#e0f2fe;border:1px solid #0ea5e9;padding:6px 10px;border-radius:20px;margin:3px;font-size:12px;cursor:pointer;color:#0369a1;font-weight:700}
+.card{background:white;border-radius:16px;max-width:430px;margin:12px auto;overflow:hidden;box-shadow:0 3px 12px #0002;text-align:left;border:1px solid #e2e8f0}
+.titre{background:#e0f2fe;text-align:center;font-size:16px;font-weight:900;color:#0369a1;padding:10px}
+.editor{background:#1a1a2e;color:white;padding:12px;font-family:monospace;font-size:14px;direction:ltr}
+.code{color:#7ee0ff;white-space:pre-wrap}
+.visuel{background:#f8fafc;padding:12px;text-align:center}
+.pill{background:#0ea5e9;color:white;padding:7px 16px;border-radius:10px;font-weight:900;display:inline-block}
+.charh{background:#fef9c3;padding:10px;margin:10px;border-radius:10px;font-size:14px;font-weight:700;line-height:1.6;text-align:left}
+.output{background:#111;color:white;padding:10px;font-family:monospace}
+.output .o{color:#4ade80;font-weight:900}
+.btn-sawt{background:#22c55e !important;width:calc(100% - 20px);margin:0 10px 10px !important}
+.alert{background:#dcfce7;border:2px solid #22c55e;border-radius:12px;padding:10px;margin:10px 0;font-size:13px;font-weight:700;text-align:left;color:#166534}
+</style>
+</head>
+<body>
+<h1>🐍 100 Exemples - Parle avec Python</h1>
+<p>Voix en Français 🇫🇷 - comme ton paramètre!</p>
+
+<div class="box">
+  <div id="alert" class="alert">✅ Voix française détectée!</div>
+  <p>🎤 Choisis ta voix française:</p>
+  <select id="voiceSelect" onchange="bdelSawt()"><option>Je cherche les voix...</option></select>
+  <button onclick="testSawt()" style="background:#22c55e">🎤 Teste la voix - Tu m'entends en français?</button>
+  <input id="search" placeholder="Cherche un exemple... ex: grand, compter..." oninput="filter()">
+  <div>
+    <span class="chip" onclick="filterCat('all')">Tous 100</span>
+    <span class="chip" onclick="filterCat('len')">🧮 Compter</span>
+    <span class="chip" onclick="filterCat('upper')">🔠 Grand</span>
+    <span class="chip" onclick="filterCat('lower')">🔡 Petit</span>
+    <span class="chip" onclick="filterCat('reverse')">🔄 Inverser</span>
+  </div>
+  <p>Nombre d'exemples: <b id="count">100</b></p>
+</div>
+<div id="list"></div>
+
+<script>
+let kalimat=["maroc","casablanca","rabat","fes","tanger","sara","ahmed","python","robot","drone"];
+let dawale=[
+ {id:"len",nom:"len() - Combien de lettres",fn:(k)=>k.length,code:(k)=>`mot = "${k}"\nprint(len(mot))`,charh:(k,v)=>`len() compte les lettres. ${k} a ${v} lettres.`,sawt:(k,v)=>`Bravo. C'est la fonction len. Elle compte les lettres. Le mot ${k} a ${v} lettres.`},
+ {id:"upper",nom:"upper() - En GRAND",fn:(k)=>k.toUpperCase(),code:(k)=>`mot = "${k}"\nprint(mot.upper())`,charh:(k,v)=>`upper() met en GRAND. ${k} devient ${v}.`,sawt:(k,v)=>`C'est la fonction upper. Elle met en grand. Le mot ${k} devient ${v}.`},
+ {id:"lower",nom:"lower() - En petit",fn:(k)=>k.toLowerCase(),code:(k)=>`mot = "${k.toUpperCase()}"\nprint(mot.lower())`,charh:(k,v)=>`lower() met en petit.`,sawt:(k,v)=>`C'est la fonction lower. Elle met en petit.`},
+ {id:"reverse",nom:"Inverser",fn:(k)=>k.split('').reverse().join(''),code:(k)=>`mot = "${k}"\nprint(mot[::-1])`,charh:(k,v)=>`On inverse ${k}, ça devient ${v}.`,sawt:(k,v)=>`Si on inverse le mot ${k}, ça devient ${v}.`},
+ {id:"title",nom:"title() - Titre",fn:(k)=>k.charAt(0).toUpperCase()+k.slice(1),code:(k)=>`mot = "${k}"\nprint(mot.title())`,charh:(k,v)=>`title() met la première lettre en grand. ${k} devient ${v}.`,sawt:(k,v)=>`Le mot ${k} devient ${v}.`},
+ {id:"count",nom:"count(a)",fn:(k)=>(k.split('a').length-1),code:(k)=>`mot = "${k}"\nprint(mot.count("a"))`,charh:(k,v)=>`La lettre a se répète ${v} fois dans ${k}.`,sawt:(k,v)=>`La lettre a se répète ${v} fois dans le mot ${k}.`},
+ {id:"find",nom:"find()",fn:(k)=>k.indexOf('a'),code:(k)=>`mot = "${k}"\nprint(mot.find("a"))`,charh:(k,v)=>`La lettre a est à la place ${v} dans ${k}.`,sawt:(k,v)=>`La lettre a est à la place ${v} dans le mot ${k}.`},
+ {id:"replace",nom:"replace()",fn:(k)=>k.replace(/a/g,'o'),code:(k)=>`mot = "${k}"\nprint(mot.replace("a","o"))`,charh:(k,v)=>`On remplace a par o. ${k} devient ${v}.`,sawt:(k,v)=>`On remplace la lettre a par o. Le mot ${k} devient ${v}.`},
+ {id:"split",nom:"split()",fn:(k)=>`3 parties`,code:(k)=>`phrase = "je aime ${k}"\nprint(phrase.split())`,charh:(k,v)=>`On coupe la phrase en 3 parties.`,sawt:(k,v)=>`On coupe la phrase en trois parties.`},
+ {id:"join",nom:"join()",fn:(k)=>`je-${k}`,code:(k)=>`print("-".join(["je","${k}"]))`,charh:(k,v)=>`On colle je et ${k}, ça donne ${v}.`,sawt:(k,v)=>`On colle je et ${k}, ça donne ${v}.`}
+];
+let examples=[]; let num=1;
+for(let d of dawale){ for(let k of kalimat){ let v=d.fn(k); examples.push({n:num,cat:d.id,titre:`${num}. ${d.nom} - ${k}`,code:d.code(k),pill:String(v),charh:d.charh(k,v),output:String(v),sawt:d.sawt(k,v)}); num++; } }
+let currentCat='all';
+function render(list){
+  document.getElementById('count').textContent=list.length;
+  document.getElementById('list').innerHTML=list.map(e=>`
+  <div class="card"><div class="titre">${e.titre}</div><div class="editor"><div class="code">${e.code}</div></div><div class="visuel"><span class="pill">${e.pill}</span></div><div class="charh">${e.charh}</div><div class="output">Output<br><span class="o">${e.output}</span></div><button class="btn-sawt" onclick="sawt('${e.sawt.replace(/'/g,"")}')">🔊 Écouter en Français</button></div>`).join('');
+}
+render(examples);
+function filterCat(c){ currentCat=c; if(c==='all') render(examples); else render(examples.filter(e=>e.cat===c)); }
+function filter(){ let q=document.getElementById('search').value.toLowerCase(); let l=examples.filter(e=>e.titre.toLowerCase().includes(q)); if(currentCat!=='all') l=l.filter(e=>e.cat===currentCat); render(l); }
+
+// === Voix FRANÇAISE - hit nta bdelt parametre lfrançais ===
+let voixFr=null; let allVoices=[];
+function loadVoices(){
+  allVoices=speechSynthesis.getVoices();
+  let fr=allVoices.filter(v=>v.lang.toLowerCase().startsWith('fr'));
+  let sel=document.getElementById('voiceSelect');
+  let alertBox=document.getElementById('alert');
+  if(fr.length===0){
+    sel.innerHTML='<option>❌ Pas de voix française!</option>';
+    alertBox.innerHTML='❌ Pas de voix française! Va dans Paramètres ➡️ Text-to-Speech ➡️ Ajoute Français';
+  } else {
+    sel.innerHTML=fr.map((v,i)=>`<option value="${i}">${v.name} - ${v.lang} 🇫🇷</option>`).join('');
+    voixFr=fr.find(v=>v.lang.includes('FR'))||fr[0];
+    alertBox.innerHTML='✅ '+fr.length+' voix françaises trouvées! On utilise: <b>'+voixFr.name+'</b> - Maintenant je parle en français!';
+  }
+}
+loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; setTimeout(loadVoices,1000); setTimeout(loadVoices,2000);
+function bdelSawt(){ let fr=allVoices.filter(v=>v.lang.toLowerCase().startsWith('fr')); let idx=document.getElementById('voiceSelect').selectedIndex; if(fr[idx]) voixFr=fr[idx]; }
+function sawt(nass){
+  if(!voixFr){ alert("Pas de voix française! Ajoute Français dans Paramètres."); return; }
+  speechSynthesis.cancel();
+  let m=new SpeechSynthesisUtterance(nass);
+  m.voice=voixFr; m.lang=voixFr.lang; // fr-FR - machi ar, machi en
+  m.rate=0.9; speechSynthesis.speak(m);
+}
+function testSawt(){
+  if(!voixFr){ alert("Pas de voix française!"); return; }
+  sawt("Bonjour. Je parle maintenant en français. Est-ce que tu m'entends en français? Si tu m'entends, bravo!");
+}
+</script>
+</body>
+</html>
